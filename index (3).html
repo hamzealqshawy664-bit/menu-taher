@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسماك طاهر العفيفي - منيو اليوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0a4a6e;
+    --primary-light: #1a6fa0;
+    --accent: #f0a500;
+    --accent-light: #ffc840;
+    --sea: #e8f4f8;
+    --sea-dark: #c8e6f0;
+    --white: #ffffff;
+    --text-dark: #1a2a35;
+    --text-mid: #4a6070;
+    --text-light: #8aa0b0;
+    --card-bg: #ffffff;
+    --bg: #f0f7fb;
+    --success: #1a8a4a;
+    --danger: #c0392b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0d6eaa 60%, #1a8ab8 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-wave {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.07;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,255,255,0.5) 10px,
+      rgba(255,255,255,0.5) 11px
+    );
+  }
+  .header-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 28px 20px 50px;
+  }
+  .logo-icon {
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  /* ===== DATE BAR ===== */
+  .date-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--sea-dark);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .date-text { color: var(--text-mid); font-weight: 600; }
+  .delivery-badge {
+    background: #e8f5ee;
+    color: var(--success);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  /* ===== CATEGORIES ===== */
+  .cat-scroll {
+    background: var(--white);
+    padding: 12px 0;
+    overflow-x: auto;
+    display: flex;
+    gap: 8px;
+    padding-right: 16px;
+    padding-left: 16px;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--sea-dark);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .cat-scroll::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    white-space: nowrap;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--sea-dark);
+    background: var(--white);
+    color: var(--text-mid);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .cat-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+  }
+
+  /* ===== GRID ===== */
+  .menu-section {
+    padding: 16px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    padding-right: 10px;
+    border-right: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* ===== CARD ===== */
+  .item-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(10,74,110,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: 1px solid rgba(10,74,110,0.06);
+  }
+  .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(10,74,110,0.14); }
+  .item-img-wrap {
+    position: relative;
+    padding-top: 72%;
+    background: var(--sea);
+    overflow: hidden;
+  }
+  .item-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .item-emoji {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    background: linear-gradient(135deg, #e8f4f8 0%, #c8e0ec 100%);
+  }
+  .price-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 10px;
+    line-height: 1.2;
+  }
+  .price-range {
+    font-size: 11px;
+    display: block;
+    font-weight: 700;
+  }
+  .item-info {
+    padding: 10px 10px 12px;
+  }
+  .item-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .item-desc {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+  .no-price {
+    font-size: 11px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* ===== CONTACT SECTION ===== */
+  .contact-section {
+    background: var(--primary);
+    color: var(--white);
+    margin: 8px 16px 16px;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+  .contact-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+  .contact-phones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .phone-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    direction: ltr;
+  }
+  .phone-tag {
+    font-size: 10px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0;
+    direction: rtl;
+  }
+  .location-text {
+    font-size: 12px;
+    opacity: 0.75;
+    line-height: 1.6;
+  }
+
+  /* ===== ADMIN BTN ===== */
+  .admin-hint {
+    text-align: center;
+    padding: 12px;
+    font-size: 11px;
+    color: var(--text-light);
+  }
+  .admin-link {
+    color: var(--primary-light);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 11px;
+  }
+
+  /* ===== HIDDEN ITEMS ===== */
+  .item-card[data-cat] { }
+  .item-card.hidden { display: none; }
+
+  /* ===== ADMIN PANEL ===== */
+  #admin-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 100;
+    overflow-y: auto;
+    font-family: 'Cairo', sans-serif;
+  }
+  .admin-header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .admin-header h2 { font-size: 17px; font-weight: 700; }
+  .btn-close-admin {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .admin-body { padding: 16px; }
+  .admin-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .admin-item-img {
+    width: 70px; height: 70px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--sea);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    overflow: hidden;
+  }
+  .admin-item-img img { width: 100%; height: 100%; object-fit: cover; }
+  .admin-item-info { flex: 1; min-width: 0; }
+  .admin-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .admin-inputs { display: flex; flex-direction: column; gap: 6px; }
+  .admin-input {
+    border: 1.5px solid var(--sea-dark);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    color: var(--text-dark);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .admin-input:focus { border-color: var(--primary-light); }
+  .admin-input-row { display: flex; gap: 6px; }
+  .admin-actions { display: flex; flex-direction: column; gap: 6px; }
+  .btn-save-item {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-del-item {
+    background: #fde8e8;
+    color: var(--danger);
+    border: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-img-item {
+    background: var(--sea-dark);
+    color: var(--primary);
+    border: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Cairo', sans-serif;
+  }
+  .add-section {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .add-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    border-right: 3px solid var(--accent);
+    padding-right: 8px;
+  }
+  .add-form { display: flex; flex-direction: column; gap: 8px; }
+  .btn-add-item {
+    background: var(--accent);
+    color: var(--primary);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .admin-sep {
+    height: 1px;
+    background: var(--sea-dark);
+    margin: 4px 0 12px;
+  }
+  .admin-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    margin-top: 4px;
+  }
+
+  /* ===== LOGIN ===== */
+  #login-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--primary);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+  }
+  .login-box {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 28px;
+    width: 300px;
+    text-align: center;
+  }
+  .login-logo { font-size: 48px; margin-bottom: 8px; }
+  .login-title { font-size: 20px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+  .login-sub { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
+  .login-input {
+    width: 100%;
+    border: 2px solid var(--sea-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 4px;
+    color: var(--primary);
+    outline: none;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .login-input:focus { border-color: var(--primary); }
+  .btn-login {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .login-err { font-size: 13px; color: var(--danger); margin-top: 8px; display: none; }
+  .btn-cancel-login {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* ===== SAVED TOAST ===== */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--success);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 300;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== EMPTY ===== */
+  .empty-msg {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    padding: 20px;
+    grid-column: 1/-1;
+  }
+
+  select.admin-input {
+    appearance: none;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%234a6070' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat left 10px center;
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOMER VIEW -->
+<div id="customer-view">
+
+  <div class="header">
+    <div class="header-wave"></div>
+    <div class="header-content">
+      <div class="logo-icon">🐟</div>
+      <div class="header-title">أسماك طاهر العفيفي</div>
+      <div class="header-sub">بورسعيد · سوق السمك الجديد · بوابة ٧</div>
+      <div class="header-badge">🌊 منيو اليوم الطازج</div>
+    </div>
+  </div>
+
+  <div class="date-bar">
+    <span class="date-text" id="today-date">📅 جاري التحميل...</span>
+    <span class="delivery-badge">🚚 توصيل لكل المحافظات</span>
+  </div>
+
+  <div class="cat-scroll" id="cat-bar">
+    <button class="cat-btn active" onclick="filterCat('all',this)">الكل</button>
+    <button class="cat-btn" onclick="filterCat('سمك',this)">🐠 الأسماك</button>
+    <button class="cat-btn" onclick="filterCat('جمبري',this)">🦐 الجمبري</button>
+    <button class="cat-btn" onclick="filterCat('مأكولات بحرية',this)">🦑 مأكولات بحرية</button>
+    <button class="cat-btn" onclick="filterCat('أخرى',this)">✨ أخرى</button>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-grid" id="menu-grid">
+      <div class="empty-msg">⏳ جاري تحميل المنيو...</div>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-title">📞 للتواصل والحجز</div>
+    <div class="contact-phones">
+      <div class="phone-row">
+        <span class="phone-tag">فون & واتساب</span>
+        <span>01220351554</span>
+      </div>
+      <div class="phone-row">
+        <span class="phone-tag">فون</span>
+        <span>01015664763</span>
+      </div>
+    </div>
+    <div class="location-text">📍 محافظة بورسعيد · سوق السمك الجديد<br>بوابة ٧ من ناحية البالة</div>
+  </div>
+
+  <div class="admin-hint">
+    <span onclick="openLogin()" class="admin-link">⚙️ لوحة الإدارة</span>
+  </div>
+
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen" style="display:none;">
+  <div class="login-box">
+    <div class="login-logo">🔐</div>
+    <div class="login-title">لوحة الإدارة</div>
+    <div class="login-sub">أدخل كلمة السر للدخول</div>
+    <input type="password" class="login-input" id="pass-input" placeholder="● ● ● ●" onkeyup="if(event.key==='Enter')doLogin()">
+    <button class="btn-login" onclick="doLogin()">دخول</button>
+    <div class="login-err" id="login-err">كلمة السر غلط ❌</div>
+    <br>
+    <button class="btn-cancel-login" onclick="closeLogin()">← رجوع</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-header">
+    <h2>⚙️ إدارة المنيو</h2>
+    <button class="btn-close-admin" onclick="closeAdmin()">✕</button>
+  </div>
+  <div class="admin-body">
+
+    <div class="add-section">
+      <h3>➕ إضافة صنف جديد</h3>
+      <div class="add-form">
+        <input class="admin-input" id="new-name" placeholder="اسم الصنف (مثال: بوري كبير)" />
+        <input class="admin-input" id="new-price" placeholder="السعر (مثال: 280 أو 400-450)" />
+        <select class="admin-input" id="new-cat">
+          <option value="سمك">🐠 أسماك</option>
+          <option value="جمبري">🦐 جمبري</option>
+          <option value="مأكولات بحرية">🦑 مأكولات بحرية</option>
+          <option value="أخرى">✨ أخرى</option>
+        </select>
+        <input class="admin-input" id="new-desc" placeholder="وصف اختياري (مثال: مشوي، طاجن، بانيه)" />
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="file" id="new-img-file" accept="image/*" style="display:none" onchange="previewNew(this)">
+          <button class="btn-img-item" onclick="document.getElementById('new-img-file').click()">📷 اختار صورة</button>
+          <span id="new-img-preview" style="font-size:11px;color:var(--text-light)">لا توجد صورة</span>
+        </div>
+        <button class="btn-add-item" onclick="addItem()">✅ أضف الصنف</button>
+      </div>
+    </div>
+
+    <div class="admin-sep"></div>
+    <div class="admin-section-title">📋 الأصناف الحالية (اضغط حفظ بعد التعديل)</div>
+    <div id="admin-list"></div>
+
+  </div>
+</div>
+
+<div id="toast">✅ تم الحفظ</div>
+
+<script>
+const PASS = "taher2024";
+const CAT_ICONS = { 'سمك': '🐠', 'جمبري': '🦐', 'مأكولات بحرية': '🦑', 'أخرى': '✨' };
+
+const DEFAULT_ITEMS = [
+  { id: 1, name: 'بوري ٣ في الكيلو', price: '220', cat: 'سمك', desc: '', img: '' },
+  { id: 2, name: 'بوري ٢ في الكيلو', price: '250', cat: 'سمك', desc: '', img: '' },
+  { id: 3, name: 'بوري كبير', price: '280', cat: 'سمك', desc: '', img: '' },
+  { id: 4, name: 'بولطي', price: '90', cat: 'سمك', desc: '', img: '' },
+  { id: 5, name: 'بولطي كبير', price: '100', cat: 'سمك', desc: '', img: '' },
+  { id: 6, name: 'دنيس ٤ في الكيلو', price: '550', cat: 'سمك', desc: '', img: '' },
+  { id: 7, name: 'دنيس ٣/٢ في الكيلو', price: '', cat: 'سمك', desc: 'اسأل عن السعر', img: '' },
+  { id: 8, name: 'وقار', price: '', cat: 'سمك', desc: 'اسأل عن السعر', img: '' },
+  { id: 9, name: 'قاروص', price: '550', cat: 'سمك', desc: '', img: '' },
+  { id: 10, name: 'دنيس بردويل', price: '350', cat: 'سمك', desc: '', img: '' },
+  { id: 11, name: 'سيبيا بلدي لحم', price: '450', cat: 'مأكولات بحرية', desc: '', img: '' },
+  { id: 12, name: 'كليماري', price: '300', cat: 'مأكولات بحرية', desc: '', img: '' },
+  { id: 13, name: 'غطيان', price: '550', cat: 'مأكولات بحرية', desc: '', img: '' },
+  { id: 14, name: 'حنشان', price: '550', cat: 'مأكولات بحرية', desc: '', img: '' },
+  { id: 15, name: 'جمبري وسط', price: '400-450', cat: 'جمبري', desc: 'سليق، طاجن، بانيه', img: '' },
+  { id: 16, name: 'جمبري وسط', price: '500-550', cat: 'جمبري', desc: 'سليق، طاجن، بانيه', img: '' },
+  { id: 17, name: 'جمبري بلدي وسط', price: '650', cat: 'جمبري', desc: 'الكيلو ٤٠ حبة', img: '' },
+  { id: 18, name: 'جمبري بلدي وسط', price: '750', cat: 'جمبري', desc: 'مشوي، طواجن، بانيه', img: '' },
+  { id: 19, name: 'جمبري كبيييير', price: '800', cat: 'جمبري', desc: '', img: '' },
+  { id: 20, name: 'جمبري بلدي', price: '900', cat: 'جمبري', desc: 'الكيلو ٣٠ حبة', img: '' },
+  { id: 21, name: 'چامبو', price: '', cat: 'جمبري', desc: 'اسأل عن السعر', img: '' },
+  { id: 22, name: 'سوبر چامبو', price: '', cat: 'جمبري', desc: 'اسأل عن السعر', img: '' },
+];
+
+let menuItems = [];
+let nextId = 100;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem('taher_menu_v2');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      menuItems = parsed.items || DEFAULT_ITEMS;
+      nextId = parsed.nextId || 100;
+    } else {
+      menuItems = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      nextId = 100;
+    }
+  } catch(e) {
+    menuItems = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    nextId = 100;
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('taher_menu_v2', JSON.stringify({ items: menuItems, nextId }));
+  } catch(e) {}
+}
+
+function getEmoji(cat) {
+  return CAT_ICONS[cat] || '🐟';
+}
+
+function renderCustomer() {
+  const grid = document.getElementById('menu-grid');
+  if (!menuItems.length) {
+    grid.innerHTML = '<div class="empty-msg">لا توجد أصناف حالياً</div>';
+    return;
+  }
+  grid.innerHTML = menuItems.map(item => {
+    const imgHtml = item.img
+      ? `<img class="item-img" src="${item.img}" alt="${item.name}">`
+      : `<div class="item-emoji">${getEmoji(item.cat)}</div>`;
+    const priceBadge = item.price
+      ? `<div class="price-badge">${item.price}<span class="price-range">ج/كيلو</span></div>`
+      : '';
+    return `
+    <div class="item-card" data-cat="${item.cat}">
+      <div class="item-img-wrap">
+        ${imgHtml}
+        ${priceBadge}
+      </div>
+      <div class="item-info">
+        <div class="item-name">${item.name}</div>
+        ${item.desc ? `<div class="item-desc">${item.desc}</div>` : item.price ? '' : '<div class="no-price">اسأل عن السعر</div>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.item-card').forEach(card => {
+    card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+  });
+}
+
+function setDate() {
+  const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const d = new Date();
+  document.getElementById('today-date').textContent = `📅 ${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+// ===== ADMIN =====
+function openLogin() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('pass-input').value = '';
+  document.getElementById('login-err').style.display = 'none';
+  setTimeout(() => document.getElementById('pass-input').focus(), 100);
+}
+
+function closeLogin() {
+  document.getElementById('login-screen').style.display = 'none';
+}
+
+function doLogin() {
+  const val = document.getElementById('pass-input').value;
+  if (val === PASS) {
+    closeLogin();
+    openAdmin();
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+    document.getElementById('pass-input').value = '';
+    document.getElementById('pass-input').focus();
+  }
+}
+
+function openAdmin() {
+  renderAdmin();
+  document.getElementById('admin-panel').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').style.display = 'none';
+  document.body.style.overflow = '';
+  renderCustomer();
+}
+
+function renderAdmin() {
+  const list = document.getElementById('admin-list');
+  if (!menuItems.length) {
+    list.innerHTML = '<div style="text-align:center;color:#8aa0b0;padding:20px;">لا توجد أصناف</div>';
+    return;
+  }
+  list.innerHTML = menuItems.map((item, idx) => {
+    const imgEl = item.img
+      ? `<img src="${item.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`
+      : `<span>${getEmoji(item.cat)}</span>`;
+    return `
+    <div class="admin-card" id="admin-card-${item.id}">
+      <div class="admin-item-img">${imgEl}</div>
+      <div class="admin-item-info">
+        <div class="admin-item-name">${item.name}</div>
+        <div class="admin-inputs">
+          <input class="admin-input" id="name-${item.id}" value="${item.name}" placeholder="الاسم">
+          <div class="admin-input-row">
+            <input class="admin-input" id="price-${item.id}" value="${item.price}" placeholder="السعر" style="flex:1;">
+            <select class="admin-input" id="cat-${item.id}" style="flex:1;">
+              ${['سمك','جمبري','مأكولات بحرية','أخرى'].map(c =>
+                `<option value="${c}" ${item.cat===c?'selected':''}>${CAT_ICONS[c]} ${c}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <input class="admin-input" id="desc-${item.id}" value="${item.desc}" placeholder="وصف (اختياري)">
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn-img-item" onclick="changeImg(${item.id})">📷</button>
+        <button class="btn-save-item" onclick="saveItem(${item.id})">حفظ</button>
+        <button class="btn-del-item" onclick="deleteItem(${item.id})">🗑</button>
+      </div>
+      <input type="file" id="img-file-${item.id}" accept="image/*" style="display:none" onchange="handleImgChange(this,${item.id})">
+    </div>`;
+  }).join('');
+}
+
+function saveItem(id) {
+  const item = menuItems.find(i => i.id === id);
+  if (!item) return;
+  item.name = document.getElementById(`name-${id}`).value.trim();
+  item.price = document.getElementById(`price-${id}`).value.trim();
+  item.cat = document.getElementById(`cat-${id}`).value;
+  item.desc = document.getElementById(`desc-${id}`).value.trim();
+  saveData();
+  showToast('✅ تم الحفظ!');
+  renderAdmin();
+}
+
+function deleteItem(id) {
+  if (!confirm('هتحذف الصنف ده؟')) return;
+  menuItems = menuItems.filter(i => i.id !== id);
+  saveData();
+  renderAdmin();
+  showToast('🗑 تم الحذف');
+}
+
+function changeImg(id) {
+  document.getElementById(`img-file-${id}`).click();
+}
+
+function handleImgChange(input, id) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const item = menuItems.find(i => i.id === id);
+    if (item) {
+      item.img = e.target.result;
+      saveData();
+      renderAdmin();
+      showToast('📷 تم تغيير الصورة!');
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+let newImgData = '';
+function previewNew(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    newImgData = e.target.result;
+    document.getElementById('new-img-preview').textContent = '✅ صورة جاهزة';
+  };
+  reader.readAsDataURL(file);
+}
+
+function addItem() {
+  const name = document.getElementById('new-name').value.trim();
+  const price = document.getElementById('new-price').value.trim();
+  const cat = document.getElementById('new-cat').value;
+  const desc = document.getElementById('new-desc').value.trim();
+  if (!name) { alert('اكتب اسم الصنف الأول!'); return; }
+  const newItem = { id: nextId++, name, price, cat, desc, img: newImgData };
+  menuItems.push(newItem);
+  saveData();
+  document.getElementById('new-name').value = '';
+  document.getElementById('new-price').value = '';
+  document.getElementById('new-desc').value = '';
+  document.getElementById('new-img-preview').textContent = 'لا توجد صورة';
+  document.getElementById('new-img-file').value = '';
+  newImgData = '';
+  renderAdmin();
+  showToast('✅ تمت الإضافة!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== INIT =====
+loadData();
+setDate();
+renderCustomer();
+</script>
+</body>
+</html>
